@@ -1,0 +1,18 @@
+# Reusable template for Server 2, 3, 4 and any future worker server.
+services:
+  takna-video-worker:
+    image: ${TAKNA_WORKER_IMAGE:-takna-worker:local}
+    restart: unless-stopped
+    environment:
+      SERVER_ROLE: video-worker
+      WORKER_ID: ${WORKER_ID:?set a unique worker id}
+      WORKER_DISPLAY_NAME: ${WORKER_DISPLAY_NAME:-Video Worker}
+      CORE_API_URL: ${CORE_API_URL:?set private Server 1 API URL}
+      WORKER_TOKEN: ${WORKER_TOKEN:?set worker token}
+      WORKER_CAPABILITIES: ${WORKER_CAPABILITIES:-video-render,ffmpeg}
+      WORKER_MAX_CONCURRENT_JOBS: ${WORKER_MAX_CONCURRENT_JOBS:-1}
+      FREE_ONLY: "true"
+    volumes:
+      - worker_scratch:/scratch
+volumes:
+  worker_scratch:
