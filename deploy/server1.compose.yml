@@ -1,0 +1,15 @@
+services:
+  takna-core:
+    build: ..
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      DATA_DIR: /data
+      ADMIN_WORKER_TOKEN: ${ADMIN_WORKER_TOKEN}
+      WORKER_SHARED_TOKEN: ${WORKER_SHARED_TOKEN}
+      WORKER_STALE_SECONDS: ${WORKER_STALE_SECONDS:-90}
+    volumes:
+      - takna_core_data:/data
+volumes:
+  takna_core_data:
